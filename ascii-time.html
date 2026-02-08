@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Art Clock</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: #00ff00;
+        }
+        
+        #clock {
+            font-size: 16px;
+            line-height: 1.2;
+            white-space: pre;
+            text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        #date {
+            font-size: 20px;
+            margin-top: 30px;
+            text-align: center;
+            color: #00ddff;
+            text-shadow: 0 0 10px #00ddff;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00;
+            }
+            to {
+                text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00;
+            }
+        }
+        
+        .title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">╔═══════════════════════════════╗<br>║   ASCII ART LIVE CLOCK   ║<br>╚═══════════════════════════════╝</div>
+    <div id="clock"></div>
+    <div id="date"></div>
+
+    <script>
+        const digits = {
+            '0': [
+                " ██████╗ ",
+                "██╔═████╗",
+                "██║██╔██║",
+                "████╔╝██║",
+                "╚██████╔╝",
+                " ╚═════╝ "
+            ],
+            '1': [
+                " ██╗",
+                "███║",
+                "╚██║",
+                " ██║",
+                " ██║",
+                " ╚═╝"
+            ],
+            '2': [
+                "██████╗ ",
+                "╚════██╗",
+                " █████╔╝",
+                "██╔═══╝ ",
+                "███████╗",
+                "╚══════╝"
+            ],
+            '3': [
+                "██████╗ ",
+                "╚════██╗",
+                " █████╔╝",
+                " ╚═══██╗",
+                "██████╔╝",
+                "╚═════╝ "
+            ],
+            '4': [
+                "██╗  ██╗",
+                "██║  ██║",
+                "███████║",
+                "╚════██║",
+                "     ██║",
+                "     ╚═╝"
+            ],
+            '5': [
+                "███████╗",
+                "██╔════╝",
+                "███████╗",
+                "╚════██║",
+                "███████║",
+                "╚══════╝"
+            ],
+            '6': [
+                " ██████╗ ",
+                "██╔════╝ ",
+                "███████╗ ",
+                "██╔═══██╗",
+                "╚██████╔╝",
+                " ╚═════╝ "
+            ],
+            '7': [
+                "███████╗",
+                "╚════██║",
+                "    ██╔╝",
+                "   ██╔╝ ",
+                "   ██║  ",
+                "   ╚═╝  "
+            ],
+            '8': [
+                " ██████╗ ",
+                "██╔═══██╗",
+                "╚█████╔╝ ",
+                "██╔═══██╗",
+                "╚██████╔╝",
+                " ╚═════╝ "
+            ],
+            '9': [
+                " ██████╗ ",
+                "██╔═══██╗",
+                "╚██████╔╝",
+                " ╚═══██║ ",
+                "     ██║ ",
+                "     ╚═╝ "
+            ],
+            ':': [
+                "   ",
+                "██╗",
+                "╚═╝",
+                "██╗",
+                "╚═╝",
+                "   "
+            ],
+            ' ': [
+                "  ",
+                "  ",
+                "  ",
+                "  ",
+                "  ",
+                "  "
+            ]
+        };
+
+        function getTimeString() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            return `${hours}:${minutes}:${seconds}`;
+        }
+
+        function getDateString() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            return now.toLocaleDateString('en-US', options);
+        }
+
+        function createASCIITime(timeString) {
+            const lines = ['', '', '', '', '', ''];
+            
+            for (let char of timeString) {
+                const digitLines = digits[char] || digits[' '];
+                for (let i = 0; i < 6; i++) {
+                    lines[i] += digitLines[i] + ' ';
+                }
+            }
+            
+            return lines.join('\n');
+        }
+
+        function updateClock() {
+            const timeString = getTimeString();
+            const asciiTime = createASCIITime(timeString);
+            document.getElementById('clock').textContent = asciiTime;
+            document.getElementById('date').textContent = getDateString();
+        }
+
+        // Update immediately and then every second
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+<!-- &#105;&#99;&#99;&#99;&#116;&#102;&#123;&#48;&#112;&#51;&#110;&#95;&#36;&#48;&#117;&#82;&#99;&#51;&#95;&#36;&#117;&#112;&#112;&#108;&#121;&#95;&#99;&#104;&#52;&#49;&#110;&#95;&#64;&#116;&#116;&#64;&#99;&#107;&#125; -->
+</html>
